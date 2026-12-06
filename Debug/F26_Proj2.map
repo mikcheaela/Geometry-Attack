@@ -1,0 +1,1094 @@
+******************************************************************************
+                  TI ARM Linker PC v20.2.0                     
+******************************************************************************
+>> Linked Wed Nov 25 20:17:10 2026
+
+OUTPUT FILE NAME:   <F26_Proj2.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00007541
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  MAIN                  00000000   00040000  00009cc8  00036338  R  X
+  INFO                  00200000   00004000  00000000  00004000  R  X
+  SRAM_CODE             01000000   00010000  00000632  0000f9ce  RW X
+  SRAM_DATA             20000000   00010000  00000632  0000f9ce  RW  
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00009cd0   00009cd0    r-x
+  00000000    00000000    000000e4   000000e4    r-- .intvecs
+  000000e4    000000e4    00007d50   00007d50    r-x .text
+  00007e38    00007e38    00001e54   00001e54    r-- .const
+  00009c90    00009c90    00000040   00000040    r-- .cinit
+20000000    20000000    00000438   00000000    rw-
+  20000000    20000000    0000040a   00000000    rw- .bss
+  20000410    20000410    00000028   00000000    rw- .data
+2000fe00    2000fe00    00000200   00000000    rw-
+  2000fe00    2000fe00    00000200   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000e4     
+                  00000000    000000e4     startup_msp432p401r_ccs.obj (.intvecs:retain)
+
+.text      0    000000e4    00007d50     
+                  000000e4    00000a4e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:__TI_printfi)
+                  00000b32    00000002     startup_msp432p401r_ccs.obj (.text:Default_Handler)
+                  00000b34    000009c0     rtsv7M4_T_le_v4SPD16_eabi.lib : e_pow.c.obj (.text:pow)
+                  000014f4    0000047e     grlib.a : string.obj (.text:Graphics_drawString)
+                  00001972    00000390             : image.obj (.text:Graphics_drawImage)
+                  00001d02    00000002     rtsv7M4_T_le_v4SPD16_eabi.lib : _lock.c.obj (.text:_nop)
+                  00001d04    00000338     Application.obj (.text:Targets_construct)
+                  0000203c    00000270     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_a)
+                  000022ac    0000022a     grlib.a : circle.obj (.text:Graphics_fillCircle)
+                  000024d6    000001d8     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDrawMultiple)
+                  000026ae    00000002     rtsv7M4_T_le_v4SPD16_eabi.lib : div0.asm.obj (.text)
+                  000026b0    000001d0                                   : _printfi.c.obj (.text:_pconv_g)
+                  00002880    000001b6                                   : fd_add_t2.asm.obj (.text)
+                  00002a36    00000002     --HOLE-- [fill = 0]
+                  00002a38    0000019c     msp432p4xx_driverlib.lib : cs.o (.text:CS_setDCOFrequency)
+                  00002bd4    00000180     grlib.a : line.obj (.text:Graphics_clipLine)
+                  00002d54    00000174             : line.obj (.text:Graphics_drawLine)
+                  00002ec8    00000160     msp432p4xx_driverlib.lib : adc14.o (.text:_getIndexForMemRegister)
+                  00003028    00000158     Application.obj (.text:Application_renderInstructions)
+                  00003180    00000158     rtsv7M4_T_le_v4SPD16_eabi.lib : e_sqrt.c.obj (.text:sqrt)
+                  000032d8    00000144     msp432p4xx_driverlib.lib : timer_a.o (.text:privateTimer_AProcessClockSourceDivider)
+                  0000341c    0000013c     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_e)
+                  00003558    00000136                                   : fd_div_t2.asm.obj (.text)
+                  0000368e    00000002     --HOLE-- [fill = 0]
+                  00003690    00000134     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetDrawFrame)
+                  000037c4    00000134     Application.obj (.text:checkHit)
+                  000038f8    00000130     msp432p4xx_driverlib.lib : cs.o (.text:CS_initClockSignal)
+                  00003a28    0000012c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Init)
+                  00003b54    0000012a     Application.obj (.text:Application_handleGame)
+                  00003c7e    00000002     --HOLE-- [fill = 0]
+                  00003c80    00000124     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:fcvt)
+                  00003da4    0000011c     msp432p4xx_driverlib.lib : uart.o (.text:UART_initModule)
+                  00003ec0    0000011a     Application.obj (.text:updateGame)
+                  00003fda    00000112     grlib.a : rectangle.obj (.text:Graphics_fillRectangle)
+                  000040ec    00000110     rtsv7M4_T_le_v4SPD16_eabi.lib : s_scalbn.c.obj (.text:scalbn)
+                  000041fc    000000fc                                   : fd_mul_t2.asm.obj (.text)
+                  000042f8    000000fa     grlib.a : string.obj (.text:Graphics_getStringWidth)
+                  000043f2    00000002     --HOLE-- [fill = 0]
+                  000043f4    000000f8     HAL.obj (.text:HAL_construct)
+                  000044ec    000000ec     Application.obj (.text:respawnShape)
+                  000045d8    000000e6     Button.obj (.text:Button_refresh)
+                  000046be    000000d8     Application.obj (.text:updateTarget)
+                  00004796    000000d2     Application.obj (.text:clearBlueTrapezoid)
+                  00004868    000000d2     Application.obj (.text:drawBlueTrapezoid)
+                  0000493a    000000cc     Application.obj (.text:Application_handleMenu)
+                  00004a06    00000002     --HOLE-- [fill = 0]
+                  00004a08    000000cb     Application.obj (.text:Application_renderGameOver)
+                  00004ad3    00000001     --HOLE-- [fill = 0]
+                  00004ad4    000000c8     Application.obj (.text:Application_handleDifficulty)
+                  00004b9c    000000c8     Application.obj (.text:drawYellowDiamond)
+                  00004c64    000000c2     Application.obj (.text:Application_renderGame)
+                  00004d26    000000c2     Application.obj (.text:clearYellowDiamond)
+                  00004de8    000000b4     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_configureConversionMemory)
+                  00004e9c    000000b4                              : adc14.o (.text:ADC14_configureMultiSequenceMode)
+                  00004f50    000000b1     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ltostr)
+                  00005001    00000001     --HOLE-- [fill = 0]
+                  00005002    000000b0     msp432p4xx_driverlib.lib : spi.o (.text:SPI_initMaster)
+                  000050b2    00000002     --HOLE-- [fill = 0]
+                  000050b4    000000b0     Application.obj (.text:updateTimer)
+                  00005164    000000a8     Application.obj (.text:Application_renderHighScore)
+                  0000520c    000000a2     Application.obj (.text:isSpotAvailable)
+                  000052ae    00000002     --HOLE-- [fill = 0]
+                  000052b0    0000009f     Application.obj (.text:updateHits)
+                  0000534f    00000001     --HOLE-- [fill = 0]
+                  00005350    0000009f     Application.obj (.text:updateMisses)
+                  000053ef    00000001     --HOLE-- [fill = 0]
+                  000053f0    0000009c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_RectFill)
+                  0000548c    0000009c     grlib.a : line.obj (.text:Graphics_drawLineH)
+                  00005528    0000009c             : line.obj (.text:Graphics_drawLineV)
+                  000055c4    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  00005660    00000096                                   : ull_div_t2.asm.obj (.text)
+                  000056f6    00000002     --HOLE-- [fill = 0]
+                  000056f8    00000094     msp432p4xx_driverlib.lib : sysctl_a.o (.text:SysCtl_A_getTLVInfo)
+                  0000578c    0000008c     Application.obj (.text:drawCyanTriangle)
+                  00005818    0000008a     Application.obj (.text:Application_renderMenu)
+                  000058a2    0000008a     Application.obj (.text:clearCyanTriangle)
+                  0000592c    00000088     msp432p4xx_driverlib.lib : cs.o (.text:CS_tuneDCOFrequency)
+                  000059b4    00000088                              : gpio.o (.text:GPIO_setAsPeripheralModuleFunctionInputPin)
+                  00005a3c    00000088                              : gpio.o (.text:GPIO_setAsPeripheralModuleFunctionOutputPin)
+                  00005ac4    00000086     Application.obj (.text:Application_renderDifficulty)
+                  00005b4a    00000086     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_cmp_t2.asm.obj (.text:__aeabi_cdcmple)
+                  00005bd0    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdrcmple)
+                  00005c56    00000086     Application.obj (.text:updateDifficulty)
+                  00005cdc    00000084     Application.obj (.text:Application_construct)
+                  00005d60    00000080     Application.obj (.text:Application_renderTitle)
+                  00005de0    00000080     msp432p4xx_driverlib.lib : interrupt.o (.text:Interrupt_enableInterrupt)
+                  00005e60    00000080     UART.obj (.text:UART_SetBaud_Enable)
+                  00005ee0    00000080     Application.obj (.text:updateGameCursor)
+                  00005f60    00000080     Application.obj (.text:updateShapeHit)
+                  00005fe0    0000007e     Application.obj (.text:sortHighScores)
+                  0000605e    0000007a     Application.obj (.text:FSM)
+                  000060d8    0000007a     rtsv7M4_T_le_v4SPD16_eabi.lib : memset_t2.asm.obj (.text)
+                  00006152    00000002     --HOLE-- [fill = 0]
+                  00006154    00000078     Timer.obj (.text:InitSystemTiming)
+                  000061cc    00000078     system_msp432p401r.obj (.text:SystemInit)
+                  00006244    00000074     msp432p4xx_driverlib.lib : timer_a.o (.text:Timer_A_generatePWM)
+                  000062b8    0000006e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_mcpy)
+                  00006326    00000002     --HOLE-- [fill = 0]
+                  00006328    0000006c     grlib.a : image.obj (.text:Graphics_convertPalette)
+                  00006394    0000006c     TimerA.obj (.text:initBuzzerTimer)
+                  00006400    0000006a     Application.obj (.text:Application_handleTitle)
+                  0000646a    00000002     --HOLE-- [fill = 0]
+                  0000646c    00000068     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_initModule)
+                  000064d4    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  0000653c    00000066     Application.obj (.text:drawPurpleRectangle)
+                  000065a2    00000064     grlib.a : line.obj (.text:Graphics_getClipCode)
+                  00006606    00000064     Application.obj (.text:clearPurpleRectangle)
+                  0000666a    00000002     --HOLE-- [fill = 0]
+                  0000666c    00000064     rtsv7M4_T_le_v4SPD16_eabi.lib : s_frexp.c.obj (.text:frexp)
+                  000066d0    00000060     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawH)
+                  00006730    00000060     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_LineDrawV)
+                  00006790    0000005e     Application.obj (.text:drawGreenSquare)
+                  000067ee    0000005c     Button.obj (.text:Button_construct)
+                  0000684a    0000005c     Application.obj (.text:clearGreenSquare)
+                  000068a6    0000005a     Application.obj (.text:resetGame)
+                  00006900    00000058     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_setAsInputPinWithPullUpResistor)
+                  00006958    00000058     Timer.obj (.text:SWTimer_elapsedCycles)
+                  000069b0    00000056     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_f)
+                  00006a06    00000002     --HOLE-- [fill = 0]
+                  00006a08    00000056     Application.obj (.text:clearCursors)
+                  00006a5e    00000002     --HOLE-- [fill = 0]
+                  00006a60    00000054     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_initModule)
+                  00006ab4    00000054     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_SetOrientation)
+                  00006b08    00000054     Timer.obj (.text:SWTimer_construct)
+                  00006b5c    00000054     rtsv7M4_T_le_v4SPD16_eabi.lib : _ltoa.c.obj (.text:__TI_ltoa)
+                  00006bb0    00000052     grlib.a : context.obj (.text:Graphics_initContext)
+                  00006c02    00000052     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_ecpy)
+                  00006c54    00000050     Timer.obj (.text:SWTimer_elapsedTimeUS)
+                  00006ca4    00000050     Application.obj (.text:withinHitbox)
+                  00006cf4    0000004c     rtsv7M4_T_le_v4SPD16_eabi.lib : atoi.c.obj (.text:atoi)
+                  00006d40    0000004c                                   : snprintf.c.obj (.text:snprintf)
+                  00006d8c    0000004a     LED.obj (.text:LED_construct)
+                  00006dd6    0000004a     Application.obj (.text:drawCenteredTextX)
+                  00006e20    00000048     msp432p4xx_driverlib.lib : flash.o (.text:FlashCtl_setWaitState)
+                  00006e68    00000048     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_toi_t2.asm.obj (.text)
+                  00006eb0    00000046     grlib.a : display.obj (.text:Graphics_drawMultiplePixelsOnDisplay)
+                  00006ef6    00000046     UART.obj (.text:UART_construct)
+                  00006f3c    00000045     Application.obj (.text:getDifficulty)
+                  00006f81    00000003     --HOLE-- [fill = 0]
+                  00006f84    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  00006fc8    00000044     Application.obj (.text:clearScreen)
+                  0000700c    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : fd_tou_t2.asm.obj (.text)
+                  00007050    00000040     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_PixelDraw)
+                  00007090    00000040     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_setAsOutputPin)
+                  000070d0    00000040     grlib.a : string.obj (.text:Graphics_getNumberOfLeadingZeros)
+                  00007110    00000040     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_SpiInit)
+                  00007150    00000040     Joystick.obj (.text:Joystick_isNeutral)
+                  00007190    00000040     msp432p4xx_driverlib.lib : spi.o (.text:is_A_Module)
+                  000071d0    0000003e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_fcpy)
+                  0000720e    00000038     Application.obj (.text:Application_handleGameOver)
+                  00007246    00000038     Application.obj (.text:Application_handleHighScore)
+                  0000727e    00000002     --HOLE-- [fill = 0]
+                  00007280    00000038     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeCommand)
+                  000072b8    00000038     HAL.obj (.text:HAL_refresh)
+                  000072f0    00000038     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_startTimer)
+                  00007328    00000038     Application.obj (.text:drawRedCircle)
+                  00007360    00000036     Application.obj (.text:Application_handleInstructions)
+                  00007396    00000036     grlib.a : display.obj (.text:Graphics_drawHorizontalLineOnDisplay)
+                  000073cc    00000036             : display.obj (.text:Graphics_drawVerticalLineOnDisplay)
+                  00007402    00000036     Application.obj (.text:clearGameCursor)
+                  00007438    00000036     Application.obj (.text:clearRedCircle)
+                  0000746e    00000036     proj2_main.obj (.text:main)
+                  000074a4    00000034     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableSampleTimer)
+                  000074d8    00000034                              : cs.o (.text:CS_setDCOCenteredFrequency)
+                  0000750c    00000034                              : timer32.o (.text:Timer32_setCount)
+                  00007540    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  00007574    00000034                                   : rand.c.obj (.text:rand)
+                  000075a8    00000032     Joystick.obj (.text:Joystick_isTappedToDown)
+                  000075da    00000032     Joystick.obj (.text:Joystick_isTappedToUp)
+                  0000760c    00000032     Application.obj (.text:playTone)
+                  0000763e    00000002     --HOLE-- [fill = 0]
+                  00007640    00000032     Application.obj (.text:updateMenu)
+                  00007672    00000030     Application.obj (.text:Application_loop)
+                  000076a2    00000002     --HOLE-- [fill = 0]
+                  000076a4    00000030     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_getInputPinValue)
+                  000076d4    00000030     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_PortInit)
+                  00007704    00000030     rtsv7M4_T_le_v4SPD16_eabi.lib : snprintf.c.obj (.text:_outs)
+                  00007734    00000030     Application.obj (.text:getFramePeriod)
+                  00007764    00000030     Joystick.obj (.text:initJoyStick)
+                  00007794    0000002e     rtsv7M4_T_le_v4SPD16_eabi.lib : i_tofd_t2.asm.obj (.text)
+                  000077c2    00000002     --HOLE-- [fill = 0]
+                  000077c4    0000002c     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_toggleConversionTrigger)
+                  000077f0    0000002c     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_ClearScreen)
+                  0000781c    0000002c     grlib.a : display.obj (.text:Graphics_drawPixelOnDisplay)
+                  00007848    0000002c     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.text:HAL_LCD_writeData)
+                  00007874    0000002a     Timer.obj (.text:SWTimer_expired)
+                  0000789e    00000002     --HOLE-- [fill = 0]
+                  000078a0    00000028     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableConversion)
+                  000078c8    00000028                              : adc14.o (.text:ADC14_getResult)
+                  000078f0    00000028     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_ColorTranslate)
+                  00007918    00000028     msp432p4xx_driverlib.lib : gpio.o (.text:GPIO_setOutputHighOnPin)
+                  00007940    00000028                              : gpio.o (.text:GPIO_setOutputLowOnPin)
+                  00007968    00000028     Timer.obj (.text:T32_INT1_IRQHandler)
+                  00007990    00000028     Application.obj (.text:updateShapeMiss)
+                  000079b8    00000026     Joystick.obj (.text:initADC)
+                  000079de    00000002     --HOLE-- [fill = 0]
+                  000079e0    00000024     Timer.obj (.text:SWTimer_start)
+                  00007a04    00000024     msp432p4xx_driverlib.lib : wdt_a.o (.text:WDT_A_holdTimer)
+                  00007a28    00000024     rtsv7M4_T_le_v4SPD16_eabi.lib : rand.c.obj (.text:srand)
+                  00007a4c    00000022     Joystick.obj (.text:Joystick_construct)
+                  00007a6e    00000020     Joystick.obj (.text:Joystick_isPressedToDown)
+                  00007a8e    00000020     Joystick.obj (.text:Joystick_isPressedToLeft)
+                  00007aae    00000020     Joystick.obj (.text:Joystick_isPressedToRight)
+                  00007ace    00000020     Joystick.obj (.text:Joystick_isPressedToUp)
+                  00007aee    00000020     rtsv7M4_T_le_v4SPD16_eabi.lib : u_tofd_t2.asm.obj (.text)
+                  00007b0e    0000001e     grlib.a : display.obj (.text:Graphics_fillRectangleOnDisplay)
+                  00007b2c    0000001e     proj2_main.obj (.text:PollNonBlockingLED)
+                  00007b4a    0000001e     TimerA.obj (.text:initPWM)
+                  00007b68    0000001c     msp432p4xx_driverlib.lib : spi.o (.text:SPI_enableModule)
+                  00007b84    0000001c     Application.obj (.text:drawGameCursor)
+                  00007ba0    0000001c     rtsv7M4_T_le_v4SPD16_eabi.lib : memccpy.c.obj (.text:memccpy)
+                  00007bbc    0000001a     grlib.a : display.obj (.text:Graphics_clearDisplayOnDisplay)
+                  00007bd6    0000001a             : context.obj (.text:Graphics_setBackgroundColor)
+                  00007bf0    0000001a             : context.obj (.text:Graphics_setFont)
+                  00007c0a    0000001a     Joystick.obj (.text:Joystick_refresh)
+                  00007c24    0000001a     rtsv7M4_T_le_v4SPD16_eabi.lib : s_copysign.c.obj (.text:copysign)
+                  00007c3e    00000018                                   : snprintf.c.obj (.text:_outc)
+                  00007c56    00000018                                   : ll_mul_t2.asm.obj (.text)
+                  00007c6e    00000016     msp432p4xx_driverlib.lib : spi.o (.text:EUSCI_A_SPI_enable)
+                  00007c84    00000016                              : spi.o (.text:EUSCI_B_SPI_enable)
+                  00007c9a    00000016     grlib.a : context.obj (.text:Graphics_setForegroundColor)
+                  00007cb0    00000016             : display.obj (.text:Graphics_translateColorOnDisplay)
+                  00007cc6    00000016     msp432p4xx_driverlib.lib : uart.o (.text:UART_enableModule)
+                  00007cdc    00000016     rtsv7M4_T_le_v4SPD16_eabi.lib : strchr.c.obj (.text:strchr)
+                  00007cf2    00000014     proj2_main.obj (.text:InitNonBlockingLED)
+                  00007d06    00000014     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_clearInterruptFlag)
+                  00007d1a    00000014                              : timer_a.o (.text:Timer_A_stopTimer)
+                  00007d2e    00000014     rtsv7M4_T_le_v4SPD16_eabi.lib : strlen.c.obj (.text:strlen)
+                  00007d42    00000012     grlib.a : context.obj (.text:Graphics_clearDisplay)
+                  00007d54    00000012     rtsv7M4_T_le_v4SPD16_eabi.lib : wcslen.c.obj (.text:wcslen)
+                  00007d66    00000002     --HOLE-- [fill = 0]
+                  00007d68    00000010     msp432p4xx_driverlib.lib : adc14.o (.text:ADCIsConversionRunning)
+                  00007d78    00000010                              : interrupt.o (.text:Interrupt_disableMaster)
+                  00007d88    00000010                              : interrupt.o (.text:Interrupt_enableMaster)
+                  00007d98    0000000e     Button.obj (.text:Button_isTapped)
+                  00007da6    0000000e     msp432p4xx_driverlib.lib : timer32.o (.text:Timer32_getValue)
+                  00007db4    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  00007dc2    00000002     --HOLE-- [fill = 0]
+                  00007dc4    0000000c     msp432p4xx_driverlib.lib : adc14.o (.text:ADC14_enableModule)
+                  00007dd0    0000000c                              : cpu.o (.text:CPU_cpsid)
+                  00007ddc    0000000c                              : cpu.o (.text:CPU_cpsie)
+                  00007de8    0000000c     startup_msp432p401r_ccs.obj (.text:Reset_Handler)
+                  00007df4    0000000c     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
+                  00007e00    0000000c     Joystick.obj (.text:startADC)
+                  00007e0c    0000000c     TimerA.obj (.text:stopBuzzer)
+                  00007e18    0000000a     Crystalfontz128x128_ST7735.obj (.text:Crystalfontz128x128_Flush)
+                  00007e22    00000002     --HOLE-- [fill = 0]
+                  00007e24    00000008     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.text:__aeabi_errno_addr)
+                  00007e2c    00000004                                   : pre_init.c.obj (.text:_system_pre_init)
+                  00007e30    00000004                                   : exit.c.obj (.text:abort:abort)
+
+.const     0    00007e38    00001e54     
+                  00007e38    00000400     images.obj (.const:.string:pixel_fun8BPP_UNCOMP)
+                  00008238    00000400     images.obj (.const:.string:pixel_omg8BPP_UNCOMP)
+                  00008638    00000400     images.obj (.const:.string:pixel_wow8BPP_UNCOMP)
+                  00008a38    00000400     images.obj (.const:palette_fun8BPP_UNCOMP)
+                  00008e38    00000400     images.obj (.const:palette_omg8BPP_UNCOMP)
+                  00009238    00000400     images.obj (.const:palette_wow8BPP_UNCOMP)
+                  00009638    000002f8     grlib.a : fontfixed6x8.obj (.const:.string:g_pucFontFixed6x8Data)
+                  00009930    00000101     rtsv7M4_T_le_v4SPD16_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
+                  00009a31    00000003     --HOLE-- [fill = 0]
+                  00009a34    000000c8     grlib.a : fontfixed6x8.obj (.const:g_sFontFixed6x8)
+                  00009afc    00000080     msp432p4xx_driverlib.lib : adc14.o (.const:_ctlRegs)
+                  00009b7c    00000004     --HOLE-- [fill = 0]
+                  00009b80    00000030     rtsv7M4_T_le_v4SPD16_eabi.lib : e_pow.c.obj (.const:$O1$$)
+                  00009bb0    00000030     msp432p4xx_driverlib.lib : gpio.o (.const:GPIO_PORT_TO_BASE)
+                  00009be0    00000020     Crystalfontz128x128_ST7735.obj (.const:g_sCrystalfontz128x128_funcs)
+                  00009c00    0000001c     HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj (.const:$P$T0$1)
+                  00009c1c    00000010     UART.obj (.const:$P$T0$1)
+                  00009c2c    00000010     UART.obj (.const:$P$T1$2)
+                  00009c3c    00000010     UART.obj (.const:$P$T2$3)
+                  00009c4c    00000010     images.obj (.const:fun8BPP_UNCOMP)
+                  00009c5c    00000010     images.obj (.const:omg8BPP_UNCOMP)
+                  00009c6c    00000010     images.obj (.const:wow8BPP_UNCOMP)
+                  00009c7c    00000008     Crystalfontz128x128_ST7735.obj (.const:$P$T0$1)
+                  00009c84    00000008     msp432p4xx_driverlib.lib : interrupt.o (.const:g_pulEnRegs)
+
+.cinit     0    00009c90    00000040     
+                  00009c90    00000017     (.cinit..data.load) [load image, compression = lzss]
+                  00009ca7    00000001     --HOLE-- [fill = 0]
+                  00009ca8    0000000c     (__TI_handler_table)
+                  00009cb4    00000004     --HOLE-- [fill = 0]
+                  00009cb8    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00009cc0    00000010     (__TI_cinit_table)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.binit     0    00000000    00000000     
+
+.bss       0    20000000    0000040a     UNINITIALIZED
+                  20000000    00000400     grlib.a : image.obj (.bss:g_pulConvertedPalette)
+                  20000400    00000002     (.common:Lcd_ScreenHeigth)
+                  20000402    00000002     (.common:Lcd_ScreenWidth)
+                  20000404    00000002     (.common:Lcd_TouchTrim)
+                  20000406    00000001     (.common:Lcd_FlagRead)
+                  20000407    00000001     (.common:Lcd_FontSolid)
+                  20000408    00000001     (.common:Lcd_Orientation)
+                  20000409    00000001     (.common:Lcd_PenSolid)
+
+.data      0    20000410    00000028     UNINITIALIZED
+                  20000410    00000010     Crystalfontz128x128_ST7735.obj (.data:g_sCrystalfontz128x128)
+                  20000420    00000008     rtsv7M4_T_le_v4SPD16_eabi.lib : _lock.c.obj (.data:$O1$$)
+                  20000428    00000008     Timer.obj (.data)
+                  20000430    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.data)
+                  20000434    00000004                                   : rand.c.obj (.data)
+
+.stack     0    2000fe00    00000200     UNINITIALIZED
+                  2000fe00    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  2000fe04    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                                               code    ro data   rw data
+       ------                                               ----    -------   -------
+    .\
+       Application.obj                                      7950    0         0      
+       images.obj                                           0       6192      0      
+       system_msp432p401r.obj                               120     0         0      
+       proj2_main.obj                                       104     0         0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Total:                                               8174    6192      0      
+                                                                                     
+    .\HAL\
+       Timer.obj                                            490     0         16     
+       Joystick.obj                                         450     0         0      
+       Button.obj                                           336     0         0      
+       HAL.obj                                              304     0         0      
+       UART.obj                                             198     48        0      
+       TimerA.obj                                           150     0         0      
+       LED.obj                                              74      0         0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Total:                                               2002    48        16     
+                                                                                     
+    .\HAL\LcdDriver\
+       Crystalfontz128x128_ST7735.obj                       1670    40        52     
+       HAL_MSP_EXP432P401R_Crystalfontz128x128_ST7735.obj   212     28        0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Total:                                               1882    68        52     
+                                                                                     
+    .\ccs\
+       startup_msp432p401r_ccs.obj                          14      228       0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Total:                                               14      228       0      
+                                                                                     
+    C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/devices/msp432p4xx/driverlib/ccs/msp432p4xx_driverlib.lib
+       adc14.o                                              1000    128       0      
+       cs.o                                                 904     0         0      
+       gpio.o                                               552     48        0      
+       timer_a.o                                            460     0         0      
+       spi.o                                                312     0         0      
+       uart.o                                               306     0         0      
+       timer32.o                                            246     0         0      
+       interrupt.o                                          160     8         0      
+       sysctl_a.o                                           148     0         0      
+       flash.o                                              72      0         0      
+       wdt_a.o                                              36      0         0      
+       cpu.o                                                24      0         0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Total:                                               4220    184       0      
+                                                                                     
+    C:/ti/simplelink_msp432p4_sdk_3_40_01_02/source/ti/grlib/lib/ccs/m4f/grlib.a
+       image.obj                                            1020    0         2048   
+       string.obj                                           1464    0         0      
+       line.obj                                             1168    0         0      
+       fontfixed6x8.obj                                     0       960       0      
+       circle.obj                                           554     0         0      
+       display.obj                                          300     0         0      
+       rectangle.obj                                        274     0         0      
+       context.obj                                          174     0         0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Total:                                               4954    960       2048   
+                                                                                     
+    C:\ti\ccs1000\ccs\tools\compiler\ti-cgt-arm_20.2.0.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
+       _printfi.c.obj                                       4851    0         0      
+       e_pow.c.obj                                          2496    48        0      
+       fd_add_t2.asm.obj                                    438     0         0      
+       e_sqrt.c.obj                                         344     0         0      
+       fd_div_t2.asm.obj                                    310     0         0      
+       s_scalbn.c.obj                                       272     0         0      
+       fd_cmp_t2.asm.obj                                    268     0         0      
+       ctype.c.obj                                          0       257       0      
+       fd_mul_t2.asm.obj                                    252     0         0      
+       memcpy_t2.asm.obj                                    156     0         0      
+       ull_div_t2.asm.obj                                   150     0         0      
+       snprintf.c.obj                                       148     0         0      
+       memset_t2.asm.obj                                    122     0         0      
+       copy_decompress_lzss.c.obj                           104     0         0      
+       s_frexp.c.obj                                        100     0         0      
+       rand.c.obj                                           88      0         8      
+       _ltoa.c.obj                                          84      0         0      
+       atoi.c.obj                                           76      0         0      
+       fd_toi_t2.asm.obj                                    72      0         0      
+       autoinit.c.obj                                       68      0         0      
+       fd_tou_t2.asm.obj                                    68      0         0      
+       boot_cortex_m.c.obj                                  52      0         0      
+       i_tofd_t2.asm.obj                                    46      0         0      
+       u_tofd_t2.asm.obj                                    32      0         0      
+       memccpy.c.obj                                        28      0         0      
+       s_copysign.c.obj                                     26      0         0      
+       ll_mul_t2.asm.obj                                    24      0         0      
+       strchr.c.obj                                         22      0         0      
+       strlen.c.obj                                         20      0         0      
+       _lock.c.obj                                          2       0         16     
+       wcslen.c.obj                                         18      0         0      
+       errno.c.obj                                          8       0         8      
+       copy_decompress_none.c.obj                           14      0         0      
+       copy_zero_init.c.obj                                 12      0         0      
+       exit.c.obj                                           4       0         0      
+       pre_init.c.obj                                       4       0         0      
+       div0.asm.obj                                         2       0         0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Total:                                               10781   305       32     
+                                                                                     
+       Stack:                                               0       0         1024   
+       Linker Generated:                                    0       59        0      
+    +--+----------------------------------------------------+-------+---------+---------+
+       Grand Total:                                         32027   8044      3172   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00009cc0 records: 2, size/record: 8, table size: 16
+	.data: load addr=00009c90, load size=00000017 bytes, run addr=20000410, run size=00000028 bytes, compression=lzss
+	.bss: load addr=00009cb8, load size=00000008 bytes, run addr=20000000, run size=0000040a bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00009ca8 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                                       
+-------   ----                                       
+00000b33  ADC14_IRQHandler                           
+00004de9  ADC14_configureConversionMemory            
+00004e9d  ADC14_configureMultiSequenceMode           
+000078a1  ADC14_enableConversion                     
+00007dc5  ADC14_enableModule                         
+000074a5  ADC14_enableSampleTimer                    
+000078c9  ADC14_getResult                            
+00006a61  ADC14_initModule                           
+000077c5  ADC14_toggleConversionTrigger              
+00000b33  AES256_IRQHandler                          
+00005cdd  Application_construct                      
+00004ad5  Application_handleDifficulty               
+00003b55  Application_handleGame                     
+0000720f  Application_handleGameOver                 
+00007247  Application_handleHighScore                
+00007361  Application_handleInstructions             
+0000493b  Application_handleMenu                     
+00006401  Application_handleTitle                    
+00007673  Application_loop                           
+00005ac5  Application_renderDifficulty               
+00004c65  Application_renderGame                     
+00004a09  Application_renderGameOver                 
+00005165  Application_renderHighScore                
+00003029  Application_renderInstructions             
+00005819  Application_renderMenu                     
+00005d61  Application_renderTitle                    
+00000b33  BusFault_Handler                           
+000067ef  Button_construct                           
+00007d99  Button_isTapped                            
+000045d9  Button_refresh                             
+00007e31  C$$EXIT                                    
+00000b33  COMP_E0_IRQHandler                         
+00000b33  COMP_E1_IRQHandler                         
+00007dd1  CPU_cpsid                                  
+00007ddd  CPU_cpsie                                  
+00000b33  CS_IRQHandler                              
+000038f9  CS_initClockSignal                         
+000074d9  CS_setDCOCenteredFrequency                 
+00002a39  CS_setDCOFrequency                         
+0000592d  CS_tuneDCOFrequency                        
+00003a29  Crystalfontz128x128_Init                   
+00003691  Crystalfontz128x128_SetDrawFrame           
+00006ab5  Crystalfontz128x128_SetOrientation         
+00000b33  DMA_ERR_IRQHandler                         
+00000b33  DMA_INT0_IRQHandler                        
+00000b33  DMA_INT1_IRQHandler                        
+00000b33  DMA_INT2_IRQHandler                        
+00000b33  DMA_INT3_IRQHandler                        
+00000b33  DebugMon_Handler                           
+00000b33  Default_Handler                            
+00000b33  EUSCIA0_IRQHandler                         
+00000b33  EUSCIA1_IRQHandler                         
+00000b33  EUSCIA2_IRQHandler                         
+00000b33  EUSCIA3_IRQHandler                         
+00000b33  EUSCIB0_IRQHandler                         
+00000b33  EUSCIB1_IRQHandler                         
+00000b33  EUSCIB2_IRQHandler                         
+00000b33  EUSCIB3_IRQHandler                         
+00007c6f  EUSCI_A_SPI_enable                         
+00007c85  EUSCI_B_SPI_enable                         
+00000b33  FLCTL_IRQHandler                           
+00000b33  FPU_IRQHandler                             
+0000605f  FSM                                        
+00006e21  FlashCtl_setWaitState                      
+000076a5  GPIO_getInputPinValue                      
+00006901  GPIO_setAsInputPinWithPullUpResistor       
+00007091  GPIO_setAsOutputPin                        
+000059b5  GPIO_setAsPeripheralModuleFunctionInputPin 
+00005a3d  GPIO_setAsPeripheralModuleFunctionOutputPin
+00007919  GPIO_setOutputHighOnPin                    
+00007941  GPIO_setOutputLowOnPin                     
+00007d43  Graphics_clearDisplay                      
+00007bbd  Graphics_clearDisplayOnDisplay             
+00007397  Graphics_drawHorizontalLineOnDisplay       
+00001973  Graphics_drawImage                         
+00002d55  Graphics_drawLine                          
+0000548d  Graphics_drawLineH                         
+00005529  Graphics_drawLineV                         
+00006eb1  Graphics_drawMultiplePixelsOnDisplay       
+0000781d  Graphics_drawPixelOnDisplay                
+000014f5  Graphics_drawString                        
+000073cd  Graphics_drawVerticalLineOnDisplay         
+000022ad  Graphics_fillCircle                        
+00003fdb  Graphics_fillRectangle                     
+00007b0f  Graphics_fillRectangleOnDisplay            
+000042f9  Graphics_getStringWidth                    
+00006bb1  Graphics_initContext                       
+00007bd7  Graphics_setBackgroundColor                
+00007bf1  Graphics_setFont                           
+00007c9b  Graphics_setForegroundColor                
+00007cb1  Graphics_translateColorOnDisplay           
+000076d5  HAL_LCD_PortInit                           
+00007111  HAL_LCD_SpiInit                            
+00007281  HAL_LCD_writeCommand                       
+00007849  HAL_LCD_writeData                          
+000043f5  HAL_construct                              
+000072b9  HAL_refresh                                
+00000b33  HardFault_Handler                          
+00006155  InitSystemTiming                           
+00007d79  Interrupt_disableMaster                    
+00005de1  Interrupt_enableInterrupt                  
+00007d89  Interrupt_enableMaster                     
+00007a4d  Joystick_construct                         
+00007151  Joystick_isNeutral                         
+00007a6f  Joystick_isPressedToDown                   
+00007a8f  Joystick_isPressedToLeft                   
+00007aaf  Joystick_isPressedToRight                  
+00007acf  Joystick_isPressedToUp                     
+000075a9  Joystick_isTappedToDown                    
+000075db  Joystick_isTappedToUp                      
+00007c0b  Joystick_refresh                           
+00006d8d  LED_construct                              
+20000406  Lcd_FlagRead                               
+20000407  Lcd_FontSolid                              
+20000408  Lcd_Orientation                            
+20000409  Lcd_PenSolid                               
+20000400  Lcd_ScreenHeigth                           
+20000402  Lcd_ScreenWidth                            
+20000404  Lcd_TouchTrim                              
+00000b33  MemManage_Handler                          
+00000b33  NMI_Handler                                
+00000b33  PCM_IRQHandler                             
+00000b33  PORT1_IRQHandler                           
+00000b33  PORT2_IRQHandler                           
+00000b33  PORT3_IRQHandler                           
+00000b33  PORT4_IRQHandler                           
+00000b33  PORT5_IRQHandler                           
+00000b33  PORT6_IRQHandler                           
+00000b33  PSS_IRQHandler                             
+00000b33  PendSV_Handler                             
+00000b33  RTC_C_IRQHandler                           
+00007de9  Reset_Handler                              
+00007b69  SPI_enableModule                           
+00005003  SPI_initMaster                             
+00000b33  SVC_Handler                                
+00006b09  SWTimer_construct                          
+00006959  SWTimer_elapsedCycles                      
+00006c55  SWTimer_elapsedTimeUS                      
+00007875  SWTimer_expired                            
+000079e1  SWTimer_start                              
+000056f9  SysCtl_A_getTLVInfo                        
+00000b33  SysTick_Handler                            
+000061cd  SystemInit                                 
+00007969  T32_INT1_IRQHandler                        
+00007969  T32_INT1_IRQHandler                        
+00000b33  T32_INT2_IRQHandler                        
+00000b33  T32_INTC_IRQHandler                        
+00000b33  TA0_0_IRQHandler                           
+00000b33  TA0_N_IRQHandler                           
+00000b33  TA1_0_IRQHandler                           
+00000b33  TA1_N_IRQHandler                           
+00000b33  TA2_0_IRQHandler                           
+00000b33  TA2_N_IRQHandler                           
+00000b33  TA3_0_IRQHandler                           
+00000b33  TA3_N_IRQHandler                           
+00001d05  Targets_construct                          
+00007d07  Timer32_clearInterruptFlag                 
+00007da7  Timer32_getValue                           
+0000646d  Timer32_initModule                         
+0000750d  Timer32_setCount                           
+000072f1  Timer32_startTimer                         
+00006245  Timer_A_generatePWM                        
+00007d1b  Timer_A_stopTimer                          
+00005e61  UART_SetBaud_Enable                        
+00006ef7  UART_construct                             
+00007cc7  UART_enableModule                          
+00003da5  UART_initModule                            
+00000b33  UsageFault_Handler                         
+4000480c  WDTCTL_SYM                                 
+00000b33  WDT_A_IRQHandler                           
+00007a05  WDT_A_holdTimer                            
+20010000  __STACK_END                                
+00000200  __STACK_SIZE                               
+00009cc0  __TI_CINIT_Base                            
+00009cd0  __TI_CINIT_Limit                           
+00009ca8  __TI_Handler_Table_Base                    
+00009cb4  __TI_Handler_Table_Limit                   
+00006f85  __TI_auto_init_nobinit_nopinit             
+000064d5  __TI_decompress_lzss                       
+00007db5  __TI_decompress_none                       
+00006b5d  __TI_ltoa                                  
+ffffffff  __TI_pprof_out_hndl                        
+000000e5  __TI_printfi                               
+ffffffff  __TI_prof_data_size                        
+ffffffff  __TI_prof_data_start                       
+00000000  __TI_static_base__                         
+00007df5  __TI_zero_init                             
+00005b4b  __aeabi_cdcmpeq                            
+00005b4b  __aeabi_cdcmple                            
+00005bd1  __aeabi_cdrcmple                           
+00006e69  __aeabi_d2iz                               
+0000700d  __aeabi_d2uiz                              
+0000288b  __aeabi_dadd                               
+00003559  __aeabi_ddiv                               
+000041fd  __aeabi_dmul                               
+00002881  __aeabi_dsub                               
+00007e25  __aeabi_errno_addr                         
+00007795  __aeabi_i2d                                
+000026af  __aeabi_idiv0                              
+000026af  __aeabi_ldiv0                              
+00007c57  __aeabi_lmul                               
+000060d9  __aeabi_memclr                             
+000060d9  __aeabi_memclr4                            
+000060d9  __aeabi_memclr8                            
+000055c5  __aeabi_memcpy                             
+000055c5  __aeabi_memcpy4                            
+000055c5  __aeabi_memcpy8                            
+000060db  __aeabi_memset                             
+000060db  __aeabi_memset4                            
+000060db  __aeabi_memset8                            
+00007aef  __aeabi_ui2d                               
+00005661  __aeabi_uldivmod                           
+ffffffff  __binit__                                  
+ffffffff  __c_args__                                 
+UNDEFED   __mpu_init                                 
+2000fe00  __stack                                    
+20000000  __start___llvm_prf_cnts                    
+20000000  __stop___llvm_prf_cnts                     
+00007541  _c_int00_noargs                            
+00009930  _ctypes_                                   
+20000420  _lock                                      
+00001d03  _nop                                       
+UNDEFED   _system_post_cinit                         
+00007e2d  _system_pre_init                           
+20000424  _unlock                                    
+00007e31  abort                                      
+00006cf5  atoi                                       
+ffffffff  binit                                      
+000037c5  checkHit                                   
+00004797  clearBlueTrapezoid                         
+00006a09  clearCursors                               
+000058a3  clearCyanTriangle                          
+00007403  clearGameCursor                            
+0000684b  clearGreenSquare                           
+00006607  clearPurpleRectangle                       
+00007439  clearRedCircle                             
+00006fc9  clearScreen                                
+00004d27  clearYellowDiamond                         
+00007c25  copysign                                   
+00007c25  copysignl                                  
+00004869  drawBlueTrapezoid                          
+00006dd7  drawCenteredTextX                          
+0000578d  drawCyanTriangle                           
+00007b85  drawGameCursor                             
+00006791  drawGreenSquare                            
+0000653d  drawPurpleRectangle                        
+00007329  drawRedCircle                              
+00004b9d  drawYellowDiamond                          
+20000430  errno                                      
+0000666d  frexp                                      
+0000666d  frexpl                                     
+00009c4c  fun8BPP_UNCOMP                             
+20000410  g_sCrystalfontz128x128                     
+00009be0  g_sCrystalfontz128x128_funcs               
+00009a34  g_sFontFixed6x8                            
+00006f3d  getDifficulty                              
+00007735  getFramePeriod                             
+000079b9  initADC                                    
+00006395  initBuzzerTimer                            
+00007765  initJoyStick                               
+00007b4b  initPWM                                    
+00000000  interruptVectors                           
+0000520d  isSpotAvailable                            
+000040ed  ldexp                                      
+000040ed  ldexpl                                     
+0000746f  main                                       
+00007ba1  memccpy                                    
+000055c5  memcpy                                     
+000060e1  memset                                     
+00009c5c  omg8BPP_UNCOMP                             
+0000760d  playTone                                   
+00000b35  pow                                        
+00000b35  powl                                       
+00007575  rand                                       
+000068a7  resetGame                                  
+000044ed  respawnShape                               
+000040ed  scalbn                                     
+000040ed  scalbnl                                    
+00006d41  snprintf                                   
+00005fe1  sortHighScores                             
+00003181  sqrt                                       
+00003181  sqrtl                                      
+00007a29  srand                                      
+00007e01  startADC                                   
+00007e0d  stopBuzzer                                 
+00007cdd  strchr                                     
+00007d2f  strlen                                     
+00005c57  updateDifficulty                           
+00003ec1  updateGame                                 
+00005ee1  updateGameCursor                           
+000052b1  updateHits                                 
+00007641  updateMenu                                 
+00005351  updateMisses                               
+00005f61  updateShapeHit                             
+00007991  updateShapeMiss                            
+000046bf  updateTarget                               
+000050b5  updateTimer                                
+00007d55  wcslen                                     
+00006ca5  withinHitbox                               
+00009c6c  wow8BPP_UNCOMP                             
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                                       
+-------   ----                                       
+00000000  __TI_static_base__                         
+00000000  interruptVectors                           
+000000e5  __TI_printfi                               
+00000200  __STACK_SIZE                               
+00000b33  ADC14_IRQHandler                           
+00000b33  AES256_IRQHandler                          
+00000b33  BusFault_Handler                           
+00000b33  COMP_E0_IRQHandler                         
+00000b33  COMP_E1_IRQHandler                         
+00000b33  CS_IRQHandler                              
+00000b33  DMA_ERR_IRQHandler                         
+00000b33  DMA_INT0_IRQHandler                        
+00000b33  DMA_INT1_IRQHandler                        
+00000b33  DMA_INT2_IRQHandler                        
+00000b33  DMA_INT3_IRQHandler                        
+00000b33  DebugMon_Handler                           
+00000b33  Default_Handler                            
+00000b33  EUSCIA0_IRQHandler                         
+00000b33  EUSCIA1_IRQHandler                         
+00000b33  EUSCIA2_IRQHandler                         
+00000b33  EUSCIA3_IRQHandler                         
+00000b33  EUSCIB0_IRQHandler                         
+00000b33  EUSCIB1_IRQHandler                         
+00000b33  EUSCIB2_IRQHandler                         
+00000b33  EUSCIB3_IRQHandler                         
+00000b33  FLCTL_IRQHandler                           
+00000b33  FPU_IRQHandler                             
+00000b33  HardFault_Handler                          
+00000b33  MemManage_Handler                          
+00000b33  NMI_Handler                                
+00000b33  PCM_IRQHandler                             
+00000b33  PORT1_IRQHandler                           
+00000b33  PORT2_IRQHandler                           
+00000b33  PORT3_IRQHandler                           
+00000b33  PORT4_IRQHandler                           
+00000b33  PORT5_IRQHandler                           
+00000b33  PORT6_IRQHandler                           
+00000b33  PSS_IRQHandler                             
+00000b33  PendSV_Handler                             
+00000b33  RTC_C_IRQHandler                           
+00000b33  SVC_Handler                                
+00000b33  SysTick_Handler                            
+00000b33  T32_INT2_IRQHandler                        
+00000b33  T32_INTC_IRQHandler                        
+00000b33  TA0_0_IRQHandler                           
+00000b33  TA0_N_IRQHandler                           
+00000b33  TA1_0_IRQHandler                           
+00000b33  TA1_N_IRQHandler                           
+00000b33  TA2_0_IRQHandler                           
+00000b33  TA2_N_IRQHandler                           
+00000b33  TA3_0_IRQHandler                           
+00000b33  TA3_N_IRQHandler                           
+00000b33  UsageFault_Handler                         
+00000b33  WDT_A_IRQHandler                           
+00000b35  pow                                        
+00000b35  powl                                       
+000014f5  Graphics_drawString                        
+00001973  Graphics_drawImage                         
+00001d03  _nop                                       
+00001d05  Targets_construct                          
+000022ad  Graphics_fillCircle                        
+000026af  __aeabi_idiv0                              
+000026af  __aeabi_ldiv0                              
+00002881  __aeabi_dsub                               
+0000288b  __aeabi_dadd                               
+00002a39  CS_setDCOFrequency                         
+00002d55  Graphics_drawLine                          
+00003029  Application_renderInstructions             
+00003181  sqrt                                       
+00003181  sqrtl                                      
+00003559  __aeabi_ddiv                               
+00003691  Crystalfontz128x128_SetDrawFrame           
+000037c5  checkHit                                   
+000038f9  CS_initClockSignal                         
+00003a29  Crystalfontz128x128_Init                   
+00003b55  Application_handleGame                     
+00003da5  UART_initModule                            
+00003ec1  updateGame                                 
+00003fdb  Graphics_fillRectangle                     
+000040ed  ldexp                                      
+000040ed  ldexpl                                     
+000040ed  scalbn                                     
+000040ed  scalbnl                                    
+000041fd  __aeabi_dmul                               
+000042f9  Graphics_getStringWidth                    
+000043f5  HAL_construct                              
+000044ed  respawnShape                               
+000045d9  Button_refresh                             
+000046bf  updateTarget                               
+00004797  clearBlueTrapezoid                         
+00004869  drawBlueTrapezoid                          
+0000493b  Application_handleMenu                     
+00004a09  Application_renderGameOver                 
+00004ad5  Application_handleDifficulty               
+00004b9d  drawYellowDiamond                          
+00004c65  Application_renderGame                     
+00004d27  clearYellowDiamond                         
+00004de9  ADC14_configureConversionMemory            
+00004e9d  ADC14_configureMultiSequenceMode           
+00005003  SPI_initMaster                             
+000050b5  updateTimer                                
+00005165  Application_renderHighScore                
+0000520d  isSpotAvailable                            
+000052b1  updateHits                                 
+00005351  updateMisses                               
+0000548d  Graphics_drawLineH                         
+00005529  Graphics_drawLineV                         
+000055c5  __aeabi_memcpy                             
+000055c5  __aeabi_memcpy4                            
+000055c5  __aeabi_memcpy8                            
+000055c5  memcpy                                     
+00005661  __aeabi_uldivmod                           
+000056f9  SysCtl_A_getTLVInfo                        
+0000578d  drawCyanTriangle                           
+00005819  Application_renderMenu                     
+000058a3  clearCyanTriangle                          
+0000592d  CS_tuneDCOFrequency                        
+000059b5  GPIO_setAsPeripheralModuleFunctionInputPin 
+00005a3d  GPIO_setAsPeripheralModuleFunctionOutputPin
+00005ac5  Application_renderDifficulty               
+00005b4b  __aeabi_cdcmpeq                            
+00005b4b  __aeabi_cdcmple                            
+00005bd1  __aeabi_cdrcmple                           
+00005c57  updateDifficulty                           
+00005cdd  Application_construct                      
+00005d61  Application_renderTitle                    
+00005de1  Interrupt_enableInterrupt                  
+00005e61  UART_SetBaud_Enable                        
+00005ee1  updateGameCursor                           
+00005f61  updateShapeHit                             
+00005fe1  sortHighScores                             
+0000605f  FSM                                        
+000060d9  __aeabi_memclr                             
+000060d9  __aeabi_memclr4                            
+000060d9  __aeabi_memclr8                            
+000060db  __aeabi_memset                             
+000060db  __aeabi_memset4                            
+000060db  __aeabi_memset8                            
+000060e1  memset                                     
+00006155  InitSystemTiming                           
+000061cd  SystemInit                                 
+00006245  Timer_A_generatePWM                        
+00006395  initBuzzerTimer                            
+00006401  Application_handleTitle                    
+0000646d  Timer32_initModule                         
+000064d5  __TI_decompress_lzss                       
+0000653d  drawPurpleRectangle                        
+00006607  clearPurpleRectangle                       
+0000666d  frexp                                      
+0000666d  frexpl                                     
+00006791  drawGreenSquare                            
+000067ef  Button_construct                           
+0000684b  clearGreenSquare                           
+000068a7  resetGame                                  
+00006901  GPIO_setAsInputPinWithPullUpResistor       
+00006959  SWTimer_elapsedCycles                      
+00006a09  clearCursors                               
+00006a61  ADC14_initModule                           
+00006ab5  Crystalfontz128x128_SetOrientation         
+00006b09  SWTimer_construct                          
+00006b5d  __TI_ltoa                                  
+00006bb1  Graphics_initContext                       
+00006c55  SWTimer_elapsedTimeUS                      
+00006ca5  withinHitbox                               
+00006cf5  atoi                                       
+00006d41  snprintf                                   
+00006d8d  LED_construct                              
+00006dd7  drawCenteredTextX                          
+00006e21  FlashCtl_setWaitState                      
+00006e69  __aeabi_d2iz                               
+00006eb1  Graphics_drawMultiplePixelsOnDisplay       
+00006ef7  UART_construct                             
+00006f3d  getDifficulty                              
+00006f85  __TI_auto_init_nobinit_nopinit             
+00006fc9  clearScreen                                
+0000700d  __aeabi_d2uiz                              
+00007091  GPIO_setAsOutputPin                        
+00007111  HAL_LCD_SpiInit                            
+00007151  Joystick_isNeutral                         
+0000720f  Application_handleGameOver                 
+00007247  Application_handleHighScore                
+00007281  HAL_LCD_writeCommand                       
+000072b9  HAL_refresh                                
+000072f1  Timer32_startTimer                         
+00007329  drawRedCircle                              
+00007361  Application_handleInstructions             
+00007397  Graphics_drawHorizontalLineOnDisplay       
+000073cd  Graphics_drawVerticalLineOnDisplay         
+00007403  clearGameCursor                            
+00007439  clearRedCircle                             
+0000746f  main                                       
+000074a5  ADC14_enableSampleTimer                    
+000074d9  CS_setDCOCenteredFrequency                 
+0000750d  Timer32_setCount                           
+00007541  _c_int00_noargs                            
+00007575  rand                                       
+000075a9  Joystick_isTappedToDown                    
+000075db  Joystick_isTappedToUp                      
+0000760d  playTone                                   
+00007641  updateMenu                                 
+00007673  Application_loop                           
+000076a5  GPIO_getInputPinValue                      
+000076d5  HAL_LCD_PortInit                           
+00007735  getFramePeriod                             
+00007765  initJoyStick                               
+00007795  __aeabi_i2d                                
+000077c5  ADC14_toggleConversionTrigger              
+0000781d  Graphics_drawPixelOnDisplay                
+00007849  HAL_LCD_writeData                          
+00007875  SWTimer_expired                            
+000078a1  ADC14_enableConversion                     
+000078c9  ADC14_getResult                            
+00007919  GPIO_setOutputHighOnPin                    
+00007941  GPIO_setOutputLowOnPin                     
+00007969  T32_INT1_IRQHandler                        
+00007969  T32_INT1_IRQHandler                        
+00007991  updateShapeMiss                            
+000079b9  initADC                                    
+000079e1  SWTimer_start                              
+00007a05  WDT_A_holdTimer                            
+00007a29  srand                                      
+00007a4d  Joystick_construct                         
+00007a6f  Joystick_isPressedToDown                   
+00007a8f  Joystick_isPressedToLeft                   
+00007aaf  Joystick_isPressedToRight                  
+00007acf  Joystick_isPressedToUp                     
+00007aef  __aeabi_ui2d                               
+00007b0f  Graphics_fillRectangleOnDisplay            
+00007b4b  initPWM                                    
+00007b69  SPI_enableModule                           
+00007b85  drawGameCursor                             
+00007ba1  memccpy                                    
+00007bbd  Graphics_clearDisplayOnDisplay             
+00007bd7  Graphics_setBackgroundColor                
+00007bf1  Graphics_setFont                           
+00007c0b  Joystick_refresh                           
+00007c25  copysign                                   
+00007c25  copysignl                                  
+00007c57  __aeabi_lmul                               
+00007c6f  EUSCI_A_SPI_enable                         
+00007c85  EUSCI_B_SPI_enable                         
+00007c9b  Graphics_setForegroundColor                
+00007cb1  Graphics_translateColorOnDisplay           
+00007cc7  UART_enableModule                          
+00007cdd  strchr                                     
+00007d07  Timer32_clearInterruptFlag                 
+00007d1b  Timer_A_stopTimer                          
+00007d2f  strlen                                     
+00007d43  Graphics_clearDisplay                      
+00007d55  wcslen                                     
+00007d79  Interrupt_disableMaster                    
+00007d89  Interrupt_enableMaster                     
+00007d99  Button_isTapped                            
+00007da7  Timer32_getValue                           
+00007db5  __TI_decompress_none                       
+00007dc5  ADC14_enableModule                         
+00007dd1  CPU_cpsid                                  
+00007ddd  CPU_cpsie                                  
+00007de9  Reset_Handler                              
+00007df5  __TI_zero_init                             
+00007e01  startADC                                   
+00007e0d  stopBuzzer                                 
+00007e25  __aeabi_errno_addr                         
+00007e2d  _system_pre_init                           
+00007e31  C$$EXIT                                    
+00007e31  abort                                      
+00009930  _ctypes_                                   
+00009a34  g_sFontFixed6x8                            
+00009be0  g_sCrystalfontz128x128_funcs               
+00009c4c  fun8BPP_UNCOMP                             
+00009c5c  omg8BPP_UNCOMP                             
+00009c6c  wow8BPP_UNCOMP                             
+00009ca8  __TI_Handler_Table_Base                    
+00009cb4  __TI_Handler_Table_Limit                   
+00009cc0  __TI_CINIT_Base                            
+00009cd0  __TI_CINIT_Limit                           
+20000000  __start___llvm_prf_cnts                    
+20000000  __stop___llvm_prf_cnts                     
+20000400  Lcd_ScreenHeigth                           
+20000402  Lcd_ScreenWidth                            
+20000404  Lcd_TouchTrim                              
+20000406  Lcd_FlagRead                               
+20000407  Lcd_FontSolid                              
+20000408  Lcd_Orientation                            
+20000409  Lcd_PenSolid                               
+20000410  g_sCrystalfontz128x128                     
+20000420  _lock                                      
+20000424  _unlock                                    
+20000430  errno                                      
+2000fe00  __stack                                    
+20010000  __STACK_END                                
+4000480c  WDTCTL_SYM                                 
+ffffffff  __TI_pprof_out_hndl                        
+ffffffff  __TI_prof_data_size                        
+ffffffff  __TI_prof_data_start                       
+ffffffff  __binit__                                  
+ffffffff  __c_args__                                 
+ffffffff  binit                                      
+UNDEFED   __mpu_init                                 
+UNDEFED   _system_post_cinit                         
+
+[300 symbols]
